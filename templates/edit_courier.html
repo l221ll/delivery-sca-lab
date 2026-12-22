@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактировать курьера</title>
+    <link rel="stylesheet" href="{{ url_for('static',  path='css/edit_courier.css') }}">
+</head>
+<body>
+    <h1>Редактировать курьера</h1>
+
+    <form action="/couriers/update/{{ courier.id }}" method="post">
+        <label>Тип:</label><br>
+        <select name="courier_type">
+            <option value="foot" {% if courier.type == 'foot' %}selected{% endif %}>Пеший</option>
+            <option value="bike" {% if courier.type == 'bike' %}selected{% endif %}>Велосипед</option>
+            <option value="car" {% if courier.type == 'car' %}selected{% endif %}>Авто</option>
+        </select><br>
+
+
+        <label>Регионы (через запятую):</label><br>
+        <input name="regions" value="{{ courier_regions }}" required><br>
+
+        <label>Часы работы (через запятую):</label><br>
+        <input name="working_hours" value="{{ courier_hours }}" required><br>
+
+        <label>Зарплата:</label><br>
+        <input name="earnings" type="number" value="{{ courier.earnings }}"><br><br>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a href="/couriers/view">Назад к списку</a>
+</body>
+</html>

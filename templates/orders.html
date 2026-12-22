@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Заказы</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/orders.css') }}">
+</head>
+
+<body>
+    <div class="sidebar-tabs">
+        <a href="/orders/view" class="tab{% if request.url.path.startswith('/orders') %} active{% endif %}">Заказы</a>
+        <a href="/couriers/view"
+            class="tab{% if request.url.path.startswith('/couriers') %} active{% endif %}">Курьеры</a>
+        <a href="/assign" class="tab{% if request.url.path.startswith('/assign') %} active{% endif %}">Назначение</a>
+    </div>
+    <h1>Список заказов</h1>
+    <a href="/orders/new">➕ Новый заказ</a>
+    <ul>
+        {% for order in orders %}
+        <li>
+            ID: {{ order.id }}, Вес: {{ order.weight }}, Регион: {{ order.region }},
+            Статус: {{ order.status }}, Курьер: {{ order.courier_id }}
+            <br>Часы доставки:
+            <ul>
+                {% for dh in order.delivery_hours %}
+                <li>{{ dh.start_time }} - {{ dh.end_time }}</li>
+                {% endfor %}
+            </ul>
+            <a class="edit-btn" href="/orders/update/{{ order.id }}">✏️ Редактировать</a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+
+</html>

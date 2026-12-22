@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Добавить курьера</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/courier_site.css') }}">
+</head>
+
+<body>
+    <h1>Новый курьер</h1>
+    <form action="/couriers/create" method="post">
+        <label>ID:</label><br>
+        <input name="courier_id" type="number" required><br>
+
+        <label>Тип:</label><br>
+        <select name="courier_type">
+            <option value="foot">Пеший</option>
+            <option value="bike">Велосипед</option>
+            <option value="car">Авто</option>
+        </select><br>
+
+        <label>Регионы (через запятую):</label><br>
+        <input name="regions" type="text" required><br>
+
+        <label>Рабочее время (формат HH:MM-HH:MM, через запятую):</label><br>
+        <input name="working_hours" type="text" required><br><br>
+
+        <button type="submit">Создать</button>
+    </form>
+</body>
+
+</html>

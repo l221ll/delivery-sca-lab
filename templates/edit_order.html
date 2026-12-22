@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Редактировать заказ</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/orders.css') }}">
+</head>
+<body>
+    <h1>Редактировать заказ</h1>
+
+    <form action="/orders/update/{{ order.id }}" method="post">
+        <label>Вес:</label><br>
+        <input name="weight" type="number" step="0.01" value="{{ order.weight }}" required><br>
+
+        <label>Регион:</label><br>
+        <input name="region" type="number" value="{{ order.region }}" required><br>
+
+        <label>Часы доставки:</label><br>
+        <input name="delivery_hours" value="{{ delivery_hours_str }}" required><br>
+
+        <label>Статус:</label><br>
+        <select name="status">
+            {% for st in ['pending', 'assigned', 'completed'] %}
+                <option value="{{ st }}" {% if order.status == st %}selected{% endif %}>{{ st }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Сохранить</button>
+    </form>
+
+    <br>
+    <a href="/orders/view">Назад к заказам</a>
+</body>
+</html>

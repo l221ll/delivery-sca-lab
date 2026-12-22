@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Назначить заказ курьеру</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/assign_order.css') }}">
+</head>
+
+<body>
+    <div class="sidebar-tabs">
+        <a href="/orders/view" class="tab{% if request.url.path.startswith('/orders') %} active{% endif %}">Заказы</a>
+        <a href="/couriers/view"
+            class="tab{% if request.url.path.startswith('/couriers') %} active{% endif %}">Курьеры</a>
+        <a href="/assign" class="tab{% if request.url.path.startswith('/assign') %} active{% endif %}">Назначение</a>
+    </div>
+    <h1>Назначить заказ курьеру</h1>
+    {% if error %}
+    <p style="color: red;"><strong>{{ error }}</strong></p>
+    {% endif %}
+    <form action="/assign" method="post">
+        <label>Выберите курьера:</label><br>
+        <select name="courier_id">
+            {% for courier in couriers %}
+            <option value="{{ courier.id }}">{{ courier.id }} ({{ courier.type }})</option>
+            {% endfor %}
+        </select><br><br>
+
+        <label>Выберите заказ:</label><br>
+        <select name="order_id">
+            {% for order in orders %}
+            <option value="{{ order.id }}">ID {{ order.id }}, Вес {{ order.weight }}, Регион {{ order.region }}</option>
+            {% endfor %}
+        </select><br><br>
+
+        <button type="submit">Назначить</button>
+    </form>
+</body>
+
+</html>
